@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm editorial palette (Claude-inspired) + brand green */
+  --background: #F5F2EA;      /* warm ivory paper */
+  --surface: #FFFFFF;          /* clean cards */
+  --surface-warm: #FBF9F3;     /* warm card */
+  --surface-alt: #EDE8DC;      /* alternate section band */
+  --foreground: #1A1A1A;       /* near-black ink */
+  --muted: #6B6760;            /* warm secondary text */
+  --faint: #9A958A;            /* warm tertiary */
+  --border: #E5DFD2;           /* warm hairline */
+  --border-strong: #D8D1C0;
+  --brand: #4CAF50;            /* brand green */
+  --brand-deep: #2E7D32;       /* green for text on light */
+  --brand-hover: #43A047;
+  --brand-tint: #EAF3EA;       /* soft green wash */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-warm: var(--surface-warm);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-tint: var(--brand-tint);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --font-headline: var(--font-fraunces);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #F5F2EA;
+  color: #1A1A1A;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.006em;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 200ms ease,
+    opacity 160ms ease;
+}
+
+/* ============================================================
+   Display type — Fraunces serif, editorial
+   ============================================================ */
+.font-display,
+.font-headline {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.018em;
+  font-optical-sizing: auto;
+}
+
+.display-italic {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ============================================================
+   Surfaces — warm frosted glass cards (Claude-inspired)
+   ============================================================ */
+.card,
+.glass-warm {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 10px 34px rgba(26, 22, 14, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.card-warm {
+  background: rgba(251, 249, 243, 0.55);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 10px 34px rgba(26, 22, 14, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.card-hover,
+.glass-warm-hover {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease, box-shadow 0.32s ease;
+}
+.card-hover:hover,
+.glass-warm-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 18px 48px rgba(26, 22, 14, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Frosted bar for the sticky header */
+.frost {
+  background: rgba(245, 242, 234, 0.72);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+/* Soft green chip / eyebrow */
+.chip-green {
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+  border: 1px solid rgba(76, 175, 80, 0.16);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background: var(--brand-hover);
+}
+
+.btn-dark {
+  background: #1A1A1A;
+  color: #F5F2EA;
+}
+.btn-dark:hover {
+  background: #2A2A28;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #1A1A1A;
+  border: 1px solid var(--border-strong);
+}
+.btn-outline:hover {
+  background: rgba(26, 22, 14, 0.04);
+  border-color: #C4BCA8;
+}
+
+/* Color mask for the brand logo */
+.logo-mask {
+  mask-image: url('/images/jslogo.svg');
+  -webkit-mask-image: url('/images/jslogo.svg');
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center left;
+  -webkit-mask-position: center left;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fade-in {
+  animation: fade-in 0.9s ease both;
+}
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.18s; }
+.delay-3 { animation-delay: 0.28s; }
+.delay-4 { animation-delay: 0.38s; }
+.delay-5 { animation-delay: 0.48s; }
+.delay-6 { animation-delay: 0.58s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .fade-in { animation: none; }
+}
+
+/* ============================================================
+   Google Translate Widget Overrides
+   ============================================================ */
+/* Hide the top translation banner */
+body {
+  top: 0 !important;
+}
+.skiptranslate iframe {
+  display: none !important;
+}
+
+/* Style the select dropdown */
+#google_translate_element select.goog-te-combo {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-color: transparent !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 9999px !important;
+  padding: 8px 32px 8px 16px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--foreground) !important;
+  cursor: pointer !important;
+  outline: none !important;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%239A958A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  box-shadow: none !important;
+  width: auto !important;
+  min-width: 120px !important;
+  margin: 0 !important;
+}
+
+#google_translate_element select.goog-te-combo:hover {
+  background-color: rgba(26, 22, 14, 0.04) !important;
+  border-color: #C4BCA8 !important;
+}
+
+/* Hide Google branding */
+.goog-te-gadget {
+  font-size: 0px !important;
+  color: transparent !important;
+  display: flex !important;
+  align-items: center;
+}
+.goog-te-gadget > div {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.goog-logo-link {
+  display: none !important;
+}
+.goog-te-gadget > span {
+  display: none !important;
+}
+
+/* ============================================================
+   Language Specific Typographic Fixes
+   ============================================================ */
+/* Fix Devanagari script (Hindi) gaps caused by negative letter spacing */
+html[lang="hi"] body {
+  letter-spacing: normal !important;
+  line-height: 1.6;
+}
+
+html[lang="hi"] .font-headline,
+html[lang="hi"] .font-display,
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] h4,
+html[lang="hi"] h5,
+html[lang="hi"] h6 {
+  letter-spacing: normal !important;
+}

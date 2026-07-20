@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=390, initial-scale=1.0" name="viewport">
+<title>Screen_Insights - Jeoswap Smart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-family: 'Material Symbols Outlined';
+        }
+        .material-symbols-rounded {
+            font-family: 'Material Symbols Rounded';
+            font-size: 24px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fbf9f9;
+        }
+        .headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Hide scrollbar for iframe */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#fbf9f9",
+                        "surface-container-low": "#f5f3f3",
+                        "secondary-fixed": "#a1f4c8",
+                        "on-background": "#1b1c1c",
+                        "outline": "#707a6a",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2f0f0",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary": "#015300",
+                        "on-tertiary-container": "#87ecb9",
+                        "surface-container-high": "#e9e8e7",
+                        "on-tertiary-fixed-variant": "#005235",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#1b724f",
+                        "background": "#fbf9f9",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#98f982",
+                        "on-primary-fixed": "#002200",
+                        "secondary-fixed-dim": "#86d7ad",
+                        "tertiary-fixed": "#92f7c3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dbdad9",
+                        "surface-variant": "#e3e2e2",
+                        "tertiary-fixed-dim": "#75daa8",
+                        "tertiary-container": "#006c48",
+                        "secondary-container": "#a1f4c8",
+                        "outline-variant": "#bfcab7",
+                        "on-primary-fixed-variant": "#015300",
+                        "inverse-primary": "#7ddc69",
+                        "on-surface": "#1b1c1c",
+                        "secondary": "#116c49",
+                        "on-surface-variant": "#404a3b",
+                        "inverse-surface": "#303031",
+                        "surface-tint": "#026e00",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#016e00",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-container": "#8eee78",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#7ddc69",
+                        "surface-container": "#efeded",
+                        "tertiary": "#005135",
+                        "on-error-container": "#93000a",
+                        "surface": "#fbf9f9",
+                        "on-tertiary-fixed": "#002113"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Unified TopAppBar_Internal -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center w-full px-4 h-[56px] bg-[#fbf9f9] border-b border-[#e3e2e2]">
+<div class="flex items-center gap-4">
+<button class="p-0 hover:bg-gray-100 transition-colors active:scale-95 duration-150 flex items-center justify-center" style="">
+<span class="material-symbols-rounded text-[#1b1c1c]" style="">arrow_back</span>
+</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-medium text-[20px] text-[#1b1c1c] leading-none whitespace-nowrap" style="">Insights</h1>
+</div>
+</header>
+<!-- Tabs Container (Positioned 16dp below the TopAppBar) -->
+<div class="fixed top-[56px] left-0 right-0 z-40 bg-[#fbf9f9] border-b border-gray-100">
+<div class="flex w-full">
+<button class="flex-1 flex flex-col items-center justify-center pt-3 pb-2 transition-colors relative" id="energy-tab-btn" style="">
+<span class="text-sm font-semibold text-green-800" style="">Energy</span>
+<div class="absolute bottom-0 w-16 h-1 bg-primary rounded-t-full"></div>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center pt-3 pb-2 transition-colors text-gray-500" id="range-tab-btn" style="">
+<span class="text-sm font-medium" style="">Range</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Content Area -->
+<main class="mt-[120px] pb-8 px-4 space-y-4">
+<!-- Energy Tab Content -->
+<div id="energy-tab-panel">
+<!-- Card_LiveStats -->
+<section class="bg-white rounded-xl shadow-sm p-5 border border-surface-container">
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mb-1" style="">Live Power</p>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-extrabold headline text-primary" style="">4.2</span>
+<span class="text-lg font-bold text-primary" style="">kW</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-wider mb-1" style="">Charge State</p>
+<span class="text-xl font-bold headline text-on-surface" style="">82%</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant" style="">Remaining</span>
+<span class="font-semibold text-on-surface" style="">45.2 kWh</span>
+</div>
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[82%]"></div>
+</div>
+<div class="flex justify-between items-center text-xs text-on-surface-variant">
+<span class="" style="">0 kWh</span>
+<span class="" style="">Total Capacity: 55.0 kWh</span>
+</div>
+</div>
+</section>
+<!-- Card_Efficiency (Bento Style Columns) -->
+<div class="grid grid-cols-2 gap-4 mt-4">
+<section class="bg-white rounded-xl shadow-sm p-4 border border-surface-container flex flex-col justify-between">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-secondary text-lg" style="">bolt</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant mb-1" style="">Efficiency</p>
+<p class="text-lg font-bold headline text-on-surface" style="">20 <span class="text-sm font-medium" style="">Wh/km</span></p>
+</div>
+</section>
+<section class="bg-white rounded-xl shadow-sm p-4 border border-surface-container flex flex-col justify-between">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-secondary text-lg" style="">payments</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant mb-1" style="">Cost/KM</p>
+<p class="text-lg font-bold headline text-on-surface" style="">$0.16</p>
+</div>
+</section>
+</div>
+<!-- List_RecentSessions -->
+<section class="bg-white rounded-xl shadow-sm border border-surface-container overflow-hidden mt-4">
+<div class="px-5 py-4 border-b border-surface-container flex justify-between items-center">
+<h3 class="font-bold headline text-on-surface" style="">Recent Sessions</h3>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" style="">history</span>
+</div>
+<div class="divide-y divide-surface-container">
+<div class="px-5 py-4 flex items-center justify-between hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="">ev_station</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface" style="">Downtown Hub</p>
+<p class="text-xs text-on-surface-variant" style="">Yesterday, 4:20 PM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-primary" style="">+12.4 kWh</p>
+<p class="text-xs text-on-surface-variant" style="">$1.98</p>
+</div>
+</div>
+<div class="px-5 py-4 flex items-center justify-between hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="">home_max</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface" style="">Home Charger</p>
+<p class="text-xs text-on-surface-variant" style="">2 days ago, 11:15 PM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-primary" style="">+28.1 kWh</p>
+<p class="text-xs text-on-surface-variant" style="">$4.50</p>
+</div>
+</div>
+</div>
+<button class="w-full py-3 text-center text-sm font-semibold text-primary hover:bg-green-50 transition-colors" style="">
+            View full history
+        </button>
+</section>
+<!-- Card_DailyEnergy (Empty State) -->
+<section class="bg-white rounded-xl shadow-sm p-8 border border-surface-container flex flex-col items-center text-center mt-4">
+<div class="w-48 h-32 mb-6 bg-surface-container-low rounded-xl flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[120px]" style="">energy_savings_leaf</span>
+</div>
+<img alt="Charging Illustration" class="w-24 h-24 object-contain relative z-10" data-alt="minimal abstract illustration of a sleek electric car charging port with soft green gradients and clean white lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcPI4NyGSnbwwH7rYtLeXA02wNPiNP77odrHBbeZXcpM3K90jfCxx8kCBICN8Wd-986hEM45i9e5kjOB7MoXYKW35Wa1VTRUaGsW1mUlnqiPGJ8Bg7w_6LwVcK18iqvhcFP8co1t5ww-T54Z_vanG6QEJV5I42ZYXi2hYNdVMsUQxqBlFWIb78pareNvQ6WJUBeP4EioWTufObX10cNqXGLSg7LWZTBAJEofR-SwBLT0mOSZ4019067XdMStPedioW1Ad04YvzvXz" style="">
+</div>
+<p class="text-sm text-on-surface-variant max-w-[240px]" style="">
+            No sessions today. Energy tracking will appear once your first charging session starts.
+        </p>
+</section>
+</div>
+<!-- Range Tab Content -->
+<div class="hidden space-y-4" id="range-tab-panel">
+<!-- Card_Range -->
+<section class="bg-primary rounded-2xl shadow-lg p-6 text-on-primary relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">distance</span>
+</div>
+<p class="text-xs font-medium uppercase tracking-widest opacity-80 mb-2" style="">Estimated Range</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-extrabold headline" style="">~260</span>
+<span class="text-xl font-medium opacity-80" style="">km</span>
+</div>
+<p class="mt-4 text-xs opacity-90" style="">Based on your current driving</p>
+<div class="mt-4 flex items-center gap-2 bg-white/10 w-fit px-3 py-1.5 rounded-full backdrop-blur-sm">
+<span class="material-symbols-outlined text-sm" style="">trending_up</span>
+<span class="text-xs font-medium" style="">+5% efficiency vs last week</span>
+</div>
+</section>
+<!-- Card_Distance -->
+<section class="bg-white rounded-xl shadow-sm p-5 border border-surface-container">
+<div class="flex justify-between items-center mb-4">
+<p class="text-sm font-semibold text-on-surface-variant" style="">Distance History</p>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-4 scrollbar-hide">
+<span class="px-4 py-2 bg-white border border-surface-container rounded-full text-xs font-semibold whitespace-nowrap text-on-surface" style="">1h</span>
+<span class="px-4 py-2 bg-white border border-surface-container rounded-full text-xs font-semibold whitespace-nowrap text-on-surface" style="">24h</span>
+<span class="px-4 py-2 bg-primary text-on-primary rounded-full text-xs font-semibold whitespace-nowrap" style="">Today</span>
+<span class="px-4 py-2 bg-white border border-surface-container rounded-full text-xs font-semibold whitespace-nowrap text-on-surface" style="">Week</span>
+<span class="px-4 py-2 bg-white border border-surface-container rounded-full text-xs font-semibold whitespace-nowrap text-on-surface" style="">Custom</span>
+</div>
+<div class="mt-4 text-center py-6">
+<p class="text-xs font-medium text-on-surface-variant uppercase mb-2" style="">Total Distance Travelled</p>
+<div class="flex items-baseline justify-center gap-1">
+<span class="text-4xl font-extrabold headline text-on-surface" style="">0</span>
+<span class="text-lg font-bold text-on-surface-variant" style="">km</span>
+</div>
+</div>
+</section>
+<!-- Grid for Estimates -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Card_TimeToEmpty -->
+<section class="bg-white rounded-xl border border-dashed border-outline-variant p-4 flex flex-col items-center justify-center text-center h-28">
+<p class="text-[10px] uppercase font-bold text-on-surface-variant mb-2" style="">Time To Empty</p>
+<p class="text-sm font-medium text-outline" style="">No data</p>
+</section>
+<!-- Card_TimeToFull -->
+<section class="bg-white rounded-xl border border-dashed border-outline-variant p-4 flex flex-col items-center justify-center text-center h-28">
+<p class="text-[10px] uppercase font-bold text-on-surface-variant mb-2" style="">Time To Full</p>
+<p class="text-sm font-medium text-outline" style="">No data</p>
+</section>
+</div>
+</div>
+</main>
+<script>
+    const energyBtn = document.getElementById('energy-tab-btn');
+    const rangeBtn = document.getElementById('range-tab-btn');
+    const energyPanel = document.getElementById('energy-tab-panel');
+    const rangePanel = document.getElementById('range-tab-panel');
+
+    function switchTab(showRange) {
+        if (showRange) {
+            rangePanel.classList.remove('hidden');
+            energyPanel.classList.add('hidden');
+            // Update UI styles
+            rangeBtn.classList.add('relative');
+            rangeBtn.classList.remove('text-gray-500');
+            rangeBtn.querySelector('span').classList.add('text-green-800', 'font-semibold');
+            rangeBtn.querySelector('span').classList.remove('font-medium');
+            if (!rangeBtn.querySelector('div')) {
+                const indicator = document.createElement('div');
+                indicator.className = 'absolute bottom-0 w-16 h-1 bg-primary rounded-t-full';
+                rangeBtn.appendChild(indicator);
+            }
+
+            energyBtn.classList.remove('relative');
+            energyBtn.classList.add('text-gray-500');
+            energyBtn.querySelector('span').classList.remove('text-green-800', 'font-semibold');
+            energyBtn.querySelector('span').classList.add('font-medium');
+            const energyIndicator = energyBtn.querySelector('div');
+            if (energyIndicator) energyIndicator.remove();
+        } else {
+            energyPanel.classList.remove('hidden');
+            rangePanel.classList.add('hidden');
+            // Update UI styles
+            energyBtn.classList.add('relative');
+            energyBtn.classList.remove('text-gray-500');
+            energyBtn.querySelector('span').classList.add('text-green-800', 'font-semibold');
+            energyBtn.querySelector('span').classList.remove('font-medium');
+            if (!energyBtn.querySelector('div')) {
+                const indicator = document.createElement('div');
+                indicator.className = 'absolute bottom-0 w-16 h-1 bg-primary rounded-t-full';
+                energyBtn.appendChild(indicator);
+            }
+
+            rangeBtn.classList.remove('relative');
+            rangeBtn.classList.add('text-gray-500');
+            rangeBtn.querySelector('span').classList.remove('text-green-800', 'font-semibold');
+            rangeBtn.querySelector('span').classList.add('font-medium');
+            const rangeIndicator = rangeBtn.querySelector('div');
+            if (rangeIndicator) rangeIndicator.remove();
+        }
+    }
+
+    energyBtn.addEventListener('click', () => switchTab(false));
+    rangeBtn.addEventListener('click', () => switchTab(true));
+</script></body></html>

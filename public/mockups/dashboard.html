@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Home Dashboard (Meridian v3)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#1b724f",
+                      "surface-container": "#efeded",
+                      "on-tertiary-fixed-variant": "#005235",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-primary-container": "#8eee78",
+                      "surface": "#fbf9f9",
+                      "on-surface": "#1b1c1c",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#dbdad9",
+                      "surface-container-high": "#e9e8e7",
+                      "inverse-on-surface": "#f2f0f0",
+                      "tertiary-container": "#006c48",
+                      "surface-container-low": "#f5f3f3",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#303031",
+                      "surface-container-highest": "#e3e2e2",
+                      "on-primary-fixed": "#002200",
+                      "on-tertiary-fixed": "#002113",
+                      "on-tertiary-container": "#87ecb9",
+                      "outline": "#707a6a",
+                      "surface-variant": "#e3e2e2",
+                      "surface-tint": "#026e00",
+                      "outline-variant": "#bfcab7",
+                      "on-primary-fixed-variant": "#015300",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#7ddc69",
+                      "tertiary": "#005135",
+                      "secondary-fixed": "#a1f4c8",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#75daa8",
+                      "secondary-container": "#a1f4c8",
+                      "tertiary-fixed": "#92f7c3",
+                      "background": "#fbf9f9",
+                      "primary-fixed-dim": "#7ddc69",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#016e00",
+                      "secondary": "#116c49",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#002113",
+                      "surface-bright": "#fbf9f9",
+                      "primary-fixed": "#98f982",
+                      "on-surface-variant": "#404a3b",
+                      "on-background": "#1b1c1c",
+                      "secondary-fixed-dim": "#86d7ad",
+                      "primary": "#015300",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-rounded {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Hide scrollbar for iframe */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased pb-32">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-4 h-16 w-full bg-white dark:bg-zinc-950 shadow-sm border-b border-zinc-100 dark:border-zinc-800 sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img alt="Arman's profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional man in a bright, modern indoor setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpf91jKlfm988Uo6KaHrtZBs2bC60vZz68Sp5YotzuBQJIEIuAP5P1Zn5n6DEp7uU9BGFX6lWkVsKDunCm72rVqFyiapk3dFXi-5Qd-bEZsbxztzWgVbir9n6S4-m3tpO_Oo921t-v7Gpq5CjIVVwgsxCzgjOwyTpCtxExXzbNfDMKBii_JLZrh85Clj435vS8jYe_kuCsxuu4Rlh7Cv0_J-4BDhphL_Zlk3PLa8_1O23FYYuZ7X2KgxBySgHpuh4OOrBzo8b9GqI7"/>
+</div>
+<div class="flex items-center gap-1 group cursor-pointer">
+<div class="flex flex-col">
+<span class="font-['Plus_Jakarta_Sans'] font-semibold text-[16px] text-zinc-900 dark:text-white leading-tight">Arman</span>
+<span class="text-[12px] text-zinc-500 dark:text-zinc-400">Device ID •••• 9243</span>
+</div>
+<span class="material-symbols-outlined text-zinc-400 text-lg">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors duration-200">
+<span class="material-symbols-outlined text-green-700 dark:text-green-500">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-4 mt-4 max-w-lg mx-auto">
+<!-- Last Updated -->
+<div class="mb-4">
+<p class="text-[12px] text-on-secondary-container font-medium">Updated 24/03/2026, 14:32</p>
+</div>
+<!-- Battery Status Hero Card -->
+<section class="bg-white rounded-[24px] p-6 shadow-sm mb-4 relative overflow-hidden">
+<div class="flex flex-col items-center py-4">
+<div class="relative flex items-center justify-center w-48 h-48">
+<!-- Circular Progress Visualization -->
+<svg class="w-full h-full -rotate-90">
+<circle cx="96" cy="96" fill="transparent" r="88" stroke="#f0f0f0" stroke-width="12"></circle>
+<circle cx="96" cy="96" fill="transparent" r="88" stroke="#016e00" stroke-dasharray="552.92" stroke-dashoffset="154.82" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline text-[48px] font-extrabold text-on-surface leading-none tracking-tight">72%</span>
+<span class="text-[14px] text-on-surface-variant font-medium mt-1">Charged</span>
+</div>
+</div>
+<div class="mt-6 text-center">
+<p class="text-[16px] font-semibold text-on-surface">You can drive ~260 km</p>
+<div class="flex items-center justify-center gap-2 mt-3">
+<span class="bg-primary-container text-white px-3 py-1 rounded-full text-[12px] font-semibold">In use</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full text-[12px] font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Health: Good
+                        </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Status Cards -->
+<div class="grid grid-cols-1 gap-4 mb-4">
+<!-- Connection Card (New in v3) -->
+<div class="bg-white rounded-[16px] p-4 flex flex-col gap-3 border border-surface-container-high shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center">
+<span class="material-symbols-rounded text-primary text-[24px]">signal_cellular_alt</span>
+</div>
+<div>
+<h3 class="text-[15px] font-bold text-on-surface leading-tight">Connection quality: Good</h3>
+<p class="text-[12px] text-on-surface-variant">Pack link: Live</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[11px] font-medium text-primary uppercase tracking-wide">Data link active</span>
+<span class="text-[11px] text-on-surface-variant">Last updated just now</span>
+</div>
+</div>
+</div>
+<!-- Usage Snapshot -->
+<div class="bg-white rounded-[20px] p-4 flex items-center justify-between border border-surface-container-high shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-blue-600">monitoring</span>
+</div>
+<p class="text-[14px] text-on-surface-variant font-medium">Usage looks normal right now</p>
+</div>
+<span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">Live</span>
+</div>
+</div>
+<!-- Feature Navigation Grid (Updated to 2x2 in v3) -->
+<div class="grid grid-cols-2 gap-3 mb-6">
+<!-- Battery -->
+<div class="bg-white rounded-[16px] p-4 flex flex-col items-center justify-center gap-2 shadow-sm border border-transparent hover:border-primary-fixed active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-primary text-[28px]">battery_charging_80</span>
+<span class="font-label text-[12px] font-semibold text-on-surface">Battery</span>
+</div>
+<!-- Live -->
+<div class="bg-white rounded-[16px] p-4 flex flex-col items-center justify-center gap-2 shadow-sm border border-transparent hover:border-primary-fixed active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-primary text-[28px]">sensors</span>
+<span class="font-label text-[12px] font-semibold text-on-surface">Live</span>
+</div>
+<!-- Insights -->
+<div class="bg-white rounded-[16px] p-4 flex flex-col items-center justify-center gap-2 shadow-sm border border-transparent hover:border-primary-fixed active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-primary text-[28px]">insights</span>
+<span class="font-label text-[12px] font-semibold text-on-surface">Insights</span>
+</div>
+<!-- Help -->
+<div class="bg-white rounded-[16px] p-4 flex flex-col items-center justify-center gap-2 shadow-sm border border-transparent hover:border-primary-fixed active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-primary text-[28px]">help</span>
+<span class="font-label text-[12px] font-semibold text-on-surface">Help</span>
+</div>
+</div>
+<!-- CTA Section -->
+<button class="w-full py-4 bg-primary text-white rounded-2xl flex items-center justify-center gap-3 shadow-lg shadow-green-900/10 active:scale-95 transition-transform duration-150 mb-8">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-headline font-bold text-[16px]">Find nearest swap station</span>
+</button>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-6 py-3 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-t border-zinc-100 dark:border-zinc-800 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] rounded-t-2xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-xs font-medium">Home</span>
+</a>
+<!-- Maps (Inactive) -->
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 px-3 py-1 hover:text-green-600 dark:hover:text-green-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-['Plus_Jakarta_Sans'] text-xs font-medium">Maps</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 px-3 py-1 hover:text-green-600 dark:hover:text-green-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-xs font-medium">Profile</span>
+</a>
+</nav>
+</body></html>
